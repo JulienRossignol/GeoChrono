@@ -1,6 +1,6 @@
 # Guide de développement
 
-Comment faire tourner Atlas sur votre ordinateur, lancer les tests et modifier la base de données. Pour mettre Atlas en ligne sur un serveur, voir le [guide de déploiement](deploiement/README.md).
+Comment faire tourner GeoChrono sur votre ordinateur, lancer les tests et modifier la base de données. Pour mettre GeoChrono en ligne sur un serveur, voir le [guide de déploiement](deploiement/README.md).
 
 ## Prérequis
 
@@ -10,7 +10,7 @@ Comment faire tourner Atlas sur votre ordinateur, lancer les tests et modifier l
 
 Tout se fait dans Docker : il n'y a rien à installer en Python ou en Node sur votre machine.
 
-## Lancer Atlas en local
+## Lancer GeoChrono en local
 
 1. **Configurer l'environnement (facultatif).** Sans fichier `.env`, `docker-compose.yml` utilise des valeurs par défaut pour le développement local (`postgres`/`postgres`, Keycloak `admin`/`admin`). Pour ajouter la clé CARTO :
 
@@ -28,7 +28,7 @@ Tout se fait dans Docker : il n'y a rien à installer en Python ou en Node sur v
 
    Le premier démarrage prend plusieurs minutes. Le service `migrate` crée la base de données, puis le backend et les workers démarrent.
 
-3. **Ouvrir Atlas :**
+3. **Ouvrir GeoChrono :**
 
    | Service | Adresse |
    |---|---|

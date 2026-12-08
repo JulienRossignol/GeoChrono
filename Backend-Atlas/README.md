@@ -1,8 +1,8 @@
-# Backend Atlas
+# Backend GeoChrono
 
-API FastAPI, workers Celery et worker de lecture de texte (Florence-2) d'Atlas.
+API FastAPI, workers Celery et worker de lecture de texte (Florence-2) de GeoChrono.
 
-Le backend se lance avec le reste d'Atlas, dans Docker : voir le [guide de développement](../docs/developpement.md). Le rôle de chaque service est décrit dans l'[architecture](../docs/architecture.md).
+Le backend se lance avec le reste de GeoChrono, dans Docker : voir le [guide de développement](../docs/developpement.md). Le rôle de chaque service est décrit dans l'[architecture](../docs/architecture.md).
 
 | Dossier | Contenu |
 |---|---|

@@ -1,6 +1,6 @@
-# Contribuer à Atlas
+# Contribuer à GeoChrono
 
-Merci de votre intérêt pour Atlas ! Toute contribution est la bienvenue : signaler un bogue, proposer une idée, améliorer la documentation ou le code.
+Merci de votre intérêt pour GeoChrono ! Toute contribution est la bienvenue : signaler un bogue, proposer une idée, améliorer la documentation ou le code.
 
 ## Signaler un problème
 

@@ -103,7 +103,7 @@ const logout = async () => {
       <div class="px-6 pt-6 pb-2">
         <h2 class="text-xl font-semibold text-gray-900">Guides d'utilisation</h2>
         <p class="mt-1 text-sm text-gray-500">
-          Consultez ou téléchargez les guides d'Atlas en format PDF.
+          Consultez ou téléchargez les guides d'GeoChrono en format PDF.
         </p>
       </div>
       <ul class="divide-y divide-gray-200">

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="Frontend-Atlas/public/favicon.svg" alt="Logo d'Atlas" width="72" height="72">
+<img src="Frontend-Atlas/public/favicon.svg" alt="Logo de GeoChrono" width="72" height="72">
 
-# Atlas
+# GeoChrono
 
 **Créer, organiser et partager des cartes historiques pour l'enseignement de l'histoire et de la géographie.**
 
@@ -11,7 +11,7 @@
 
 [Fonctionnalités](#fonctionnalités) · [Démarrage rapide](#démarrage-rapide) · [Documentation](#documentation) · [Signaler un problème](#signaler-un-problème-ou-proposer-une-idée)
 
-<img src="docs/images/apercu-editeur.webp" alt="L'éditeur de carte d'Atlas : le Bas-Canada, le Haut-Canada et les territoires voisins en 1791, avec la légende, la liste des zones et la ligne du temps" width="900">
+<img src="docs/images/apercu-editeur.webp" alt="L'éditeur de carte de GeoChrono : le Bas-Canada, le Haut-Canada et les territoires voisins en 1791, avec la légende, la liste des zones et la ligne du temps" width="900">
 
 </div>
 
@@ -19,12 +19,12 @@
 
 Les enseignants d'histoire et de géographie ont souvent du mal à trouver des cartes adaptées à leurs cours : trop chargées, ou dessinées chacune à sa façon, elles se comparent mal entre elles.
 
-Atlas importe une carte existante (une image, une page de manuel numérisée), en extrait automatiquement les territoires, les formes et les noms de lieux, puis les replace sur une carte du monde commune. Les cartes de différentes époques peuvent ainsi être superposées, modifiées et comparées dans une même interface, puis partagées avec d'autres enseignants.
+GeoChrono importe une carte existante (une image, une page de manuel numérisée), en extrait automatiquement les territoires, les formes et les noms de lieux, puis les replace sur une carte du monde commune. Les cartes de différentes époques peuvent ainsi être superposées, modifiées et comparées dans une même interface, puis partagées avec d'autres enseignants.
 
 ## Fonctionnalités
 
 - **Import de cartes.** Téléversez l'image d'une carte : un assistant vous guide pour indiquer la région du monde, la légende et quelques points de repère.
-- **Extraction automatique.** Atlas détecte les zones de couleur, les formes et les noms de lieux de la carte, et les transforme en éléments modifiables.
+- **Extraction automatique.** GeoChrono détecte les zones de couleur, les formes et les noms de lieux de la carte, et les transforme en éléments modifiables.
 - **Géoréférencement.** Les éléments extraits sont replacés à leur vraie position sur la carte du monde, en s'appuyant sur des points de repère et sur le tracé des côtes.
 - **Éditeur de carte.** Modifiez les zones, couleurs, contours et textes, ajoutez des formes, des flèches et des images, avec annuler / rétablir.
 - **Légende.** La légende se construit automatiquement à partir des zones visibles et de leurs couleurs.
@@ -53,9 +53,9 @@ Les tests, les migrations de base de données et le reste du travail en local so
 
 | Document | Pour qui |
 |---|---|
-| [Guide d'utilisation](docs/guide-utilisateur/README.md) | Les enseignants et toute personne qui utilise Atlas |
-| [Guide de déploiement](docs/deploiement/README.md) | Mettre Atlas en ligne sur un serveur Oracle Cloud, le mettre à jour et le sauvegarder |
-| [Guide de développement](docs/developpement.md) | Faire tourner Atlas en local, lancer les tests, modifier la base de données |
+| [Guide d'utilisation](docs/guide-utilisateur/README.md) | Les enseignants et toute personne qui utilise GeoChrono |
+| [Guide de déploiement](docs/deploiement/README.md) | Mettre GeoChrono en ligne sur un serveur Oracle Cloud, le mettre à jour et le sauvegarder |
+| [Guide de développement](docs/developpement.md) | Faire tourner GeoChrono en local, lancer les tests, modifier la base de données |
 | [Architecture](docs/architecture.md) | Les services, le traitement d'une carte, l'organisation du code |
 | [Géoréférencement](dev-docs/georeferencing.md) (en anglais) | Le détail technique du placement des cartes |
 
@@ -71,7 +71,7 @@ Les tests, les migrations de base de données et le reste du travail en local so
 
 ## Signaler un problème ou proposer une idée
 
-Quelque chose ne fonctionne pas, ou vous avez une idée pour améliorer Atlas ? Écrivez-nous :
+Quelque chose ne fonctionne pas, ou vous avez une idée pour améliorer GeoChrono ? Écrivez-nous :
 
 1. Connectez-vous à GitHub (la [création d'un compte](https://github.com/signup) est gratuite).
 2. Cliquez sur **[Nouveau signalement](https://github.com/AtlasPMC68/Atlas/issues/new/choose)**.
@@ -83,8 +83,8 @@ Pour contribuer au code, lisez le [guide de contribution](CONTRIBUTING.md).
 
 ## Contexte
 
-Atlas a été réalisé dans le cadre du projet majeur de conception (PMC) du baccalauréat en génie informatique de l'Université de Sherbrooke.
+GeoChrono a été créé à partir du projet PMC Atlas, réalisé dans le cadre du projet majeur de conception du baccalauréat en génie informatique de l'Université de Sherbrooke.
 
 ## Licence
 
-Atlas est distribué sous la [licence MIT](LICENSE).
+GeoChrono est distribué sous la [licence MIT](LICENSE).

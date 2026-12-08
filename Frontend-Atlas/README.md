@@ -1,8 +1,8 @@
-# Frontend Atlas
+# Frontend GeoChrono
 
-Application web d'Atlas : Vue 3, TypeScript, Vite, Tailwind CSS / DaisyUI et Leaflet.
+Application web de GeoChrono : Vue 3, TypeScript, Vite, Tailwind CSS / DaisyUI et Leaflet.
 
-Le frontend se lance avec le reste d'Atlas, dans Docker : voir le [guide de développement](../docs/developpement.md). Le serveur Vite recharge la page dès qu'un fichier change.
+Le frontend se lance avec le reste de GeoChrono, dans Docker : voir le [guide de développement](../docs/developpement.md). Le serveur Vite recharge la page dès qu'un fichier change.
 
 | Dossier | Contenu |
 |---|---|

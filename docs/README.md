@@ -1,11 +1,11 @@
-# Documentation d'Atlas
+# Documentation de GeoChrono
 
 | Je veux… | Document |
 |---|---|
-| Apprendre à utiliser Atlas | [Guide d'utilisation](guide-utilisateur/README.md) |
-| Mettre Atlas en ligne sur un serveur | [Guide de déploiement](deploiement/README.md) |
-| Faire tourner Atlas sur mon ordinateur et lancer les tests | [Guide de développement](developpement.md) |
-| Comprendre comment Atlas est construit | [Architecture](architecture.md) |
+| Apprendre à utiliser GeoChrono | [Guide d'utilisation](guide-utilisateur/README.md) |
+| Mettre GeoChrono en ligne sur un serveur | [Guide de déploiement](deploiement/README.md) |
+| Faire tourner GeoChrono sur mon ordinateur et lancer les tests | [Guide de développement](developpement.md) |
+| Comprendre comment GeoChrono est construit | [Architecture](architecture.md) |
 | Signaler un problème ou contribuer | [Contribuer](../CONTRIBUTING.md) |
 
 ## Documentation technique (en anglais)

@@ -1,10 +1,10 @@
 # Architecture
 
-Vue d'ensemble de la façon dont Atlas est construit. Pour le détail des algorithmes de géoréférencement, voir la [documentation technique](../dev-docs/georeferencing.md) (en anglais).
+Vue d'ensemble de la façon dont GeoChrono est construit. Pour le détail des algorithmes de géoréférencement, voir la [documentation technique](../dev-docs/georeferencing.md) (en anglais).
 
 ## Les services
 
-Atlas tourne entièrement dans des conteneurs Docker, décrits dans [`docker-compose.yml`](../docker-compose.yml). Seul Caddy est exposé ; tout le reste communique sur le réseau interne de Docker.
+GeoChrono tourne entièrement dans des conteneurs Docker, décrits dans [`docker-compose.yml`](../docker-compose.yml). Seul Caddy est exposé ; tout le reste communique sur le réseau interne de Docker.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ L'import d'une carte se fait en deux temps : l'utilisateur donne quelques indica
 2. **Saisie utilisateur.** Dans l'assistant d'import, l'utilisateur :
    - indique la zone du monde que couvre la carte ;
    - délimite la légende (ou indique qu'il n'y en a pas) ;
-   - place des points de contrôle, ou laisse Atlas en trouver automatiquement (points SIFT) ;
+   - place des points de contrôle, ou laisse GeoChrono en trouver automatiquement (points SIFT) ;
    - choisit les couleurs et les formes à extraire, et active ou non l'extraction de texte.
 3. **Extraction** (`celery-worker`). Les zones de couleur et les formes sont détectées sur l'image (OpenCV, scikit-image) et transformées en polygones.
 4. **Lecture du texte** (`celery-worker-ocr` → `florence-worker`). Florence-2 détecte et lit les noms de lieux. Les noms sont comparés à un répertoire géographique hors ligne ([`Backend-Atlas/app/data/`](../Backend-Atlas/app/data/)) pour les placer sur la carte. L'utilisateur valide ensuite les textes non reconnus.
@@ -53,7 +53,7 @@ L'import d'une carte se fait en deux temps : l'utilisateur donne quelques indica
 ## Organisation du code
 
 ```
-Atlas/
+GeoChrono/
 ├── Backend-Atlas/          API FastAPI, workers Celery, tests pytest
 │   ├── app/
 │   │   ├── routers/        points d'entrée de l'API (projets, imports, utilisateurs…)

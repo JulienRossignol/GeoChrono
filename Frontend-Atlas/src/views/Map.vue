@@ -284,7 +284,7 @@ function copySelectedFeature(): boolean {
       if (isTextFeature(feature)) {
         showAlert(
           "error",
-          "Le texte est copié dans Atlas, mais pas dans le presse-papiers système.",
+          "Le texte est copié dans GeoChrono, mais pas dans le presse-papiers système.",
         );
       }
     });

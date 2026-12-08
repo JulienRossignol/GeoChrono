@@ -11,7 +11,7 @@
               >
                 <MapIcon class="h-6 w-6 text-white" />
               </div>
-              <h1 class="text-xl font-bold text-gray-900">Atlas</h1>
+              <h1 class="text-xl font-bold text-gray-900">GeoChrono</h1>
             </div>
           </div>
         </RouterLink>

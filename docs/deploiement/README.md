@@ -1,10 +1,10 @@
 # Guide de déploiement sur Oracle Cloud
 
-Ce guide explique comment déployer Atlas sur un serveur Oracle Cloud à partir de zéro : créer le serveur, s'y connecter, lancer le déploiement, puis l'entretenir (mises à jour, retour arrière, base de données, sauvegardes).
+Ce guide explique comment déployer GeoChrono sur un serveur Oracle Cloud à partir de zéro : créer le serveur, s'y connecter, lancer le déploiement, puis l'entretenir (mises à jour, retour arrière, base de données, sauvegardes).
 
 **Objectif :** n'importe qui doit pouvoir reproduire le déploiement seul, en suivant ce document dans l'ordre.
 
-**Ce que vous obtenez à la fin :** Atlas accessible en HTTPS à une adresse du type `https://<ip>.nip.io`, avec la connexion Keycloak, la base de données et les workers qui fonctionnent.
+**Ce que vous obtenez à la fin :** GeoChrono accessible en HTTPS à une adresse du type `https://<ip>.nip.io`, avec la connexion Keycloak, la base de données et les workers qui fonctionnent.
 
 > [!NOTE]
 > Remplacez ce qui est entre `< >` par votre valeur, par exemple `<ip>` par l'adresse IP de votre serveur.
@@ -26,7 +26,7 @@ Ce guide explique comment déployer Atlas sur un serveur Oracle Cloud à partir 
 
 [Aide-mémoire](#aide-mémoire) · [Fichiers importants](#fichiers-importants)
 
-## Comment Atlas tourne sur le serveur
+## Comment GeoChrono tourne sur le serveur
 
 Tout tourne dans des conteneurs Docker sur une seule machine virtuelle (VM). Seul Caddy est exposé à Internet, sur les ports 80 et 443 :
 
@@ -39,7 +39,7 @@ Caddy obtient automatiquement le certificat HTTPS auprès de Let's Encrypt. L'ad
 
 ## 1. Prérequis
 
-- **Un compte Oracle Cloud.** L'inscription demande une carte de crédit pour vérifier l'identité, mais l'offre « Always Free » suffit pour Atlas.
+- **Un compte Oracle Cloud.** L'inscription demande une carte de crédit pour vérifier l'identité, mais l'offre « Always Free » suffit pour GeoChrono.
 - **Une clé API CARTO** pour les fonds de carte, créée sur votre compte [CARTO](https://carto.com/). Sans clé, le site fonctionne mais les fonds de carte peuvent ne pas s'afficher.
 - **Une vraie adresse courriel** pour le certificat HTTPS. Let's Encrypt refuse les adresses de test comme `admin@example.com`.
 - **Un terminal avec SSH** : Terminal sur macOS ou Linux, PowerShell sur Windows (SSH y est déjà installé).
@@ -192,7 +192,7 @@ Le script pose deux questions, seulement la première fois :
 
 ### Vérifier que tout fonctionne
 
-- Ouvrez `https://<ip>.nip.io` dans le navigateur : la page d'accueil d'Atlas doit s'afficher, avec un cadenas (HTTPS valide).
+- Ouvrez `https://<ip>.nip.io` dans le navigateur : la page d'accueil de GeoChrono doit s'afficher, avec un cadenas (HTTPS valide).
 - `https://<ip>.nip.io/api/ping` doit répondre `pong`.
 - Créez un compte avec **S'inscrire** sur la page de connexion, puis connectez-vous.
 
@@ -252,7 +252,7 @@ Une fois mis en place (voir plus bas), il n'y a rien à faire : **chaque merge d
 
 Le `.env` est conservé, les nouvelles migrations sont appliquées, et les données ne sont pas touchées.
 
-On suit le déploiement dans l'onglet **Actions** du dépôt sur GitHub (workflow **CI - Atlas Project Tests**, job `deploy`). Une copie des messages est aussi gardée sur la VM dans `~/atlas/backups/ci-deploy.log`.
+On suit le déploiement dans l'onglet **Actions** du dépôt sur GitHub (workflow **CI - GeoChrono Project Tests**, job `deploy`). Une copie des messages est aussi gardée sur la VM dans `~/atlas/backups/ci-deploy.log`.
 
 | Ce qui arrive | Résultat |
 |---|---|
@@ -261,7 +261,7 @@ On suit le déploiement dans l'onglet **Actions** du dépôt sur GitHub (workflo
 | Le test final (`/api/ping`) échoue | La nouvelle version tourne, mais le site ne répond pas de l'extérieur. Voir la [partie 9](#9-quand-quelque-chose-ne-va-pas), en commençant par `docker compose logs caddy`. |
 | Deux merges très rapprochés | Ils sont déployés l'un après l'autre, jamais en même temps. Si le plus récent est déployé en premier (ses tests ont fini avant), l'autre est ignoré : la production ne revient jamais à un commit plus ancien. |
 
-Pour redéployer sans nouveau merge : onglet **Actions** → **CI - Atlas Project Tests** → **Run workflow** sur la branche `main`.
+Pour redéployer sans nouveau merge : onglet **Actions** → **CI - GeoChrono Project Tests** → **Run workflow** sur la branche `main`.
 
 > [!NOTE]
 > La clé SSH utilisée par GitHub ne peut **que** lancer `scripts/ci-deploy.sh`, et ce script refuse tout commit qui n'est pas sur `main`. Même si le secret fuitait, personne ne pourrait ouvrir un terminal sur la VM avec cette clé. Elle permettrait seulement de relancer le déploiement d'un commit de `main` : les commits plus anciens que la version en production sont refusés.
@@ -321,7 +321,7 @@ rm ~/github-deploy ~/github-deploy.pub
 
 **Étape 6 : exiger les tests avant un merge.** **Settings** → **Rules** → **Rulesets** (ou **Branches**) → règle sur `main` avec **Require status checks to pass**, et ajoutez le check `tests`. Sinon, un merge qui casse les tests n'est pas déployé, mais il reste dans `main`. Cochez aussi idéalement **Require a pull request before merging** avec au moins une approbation : chaque merge dans `main` finit en production.
 
-**Étape 7 : tester.** Onglet **Actions** → **CI - Atlas Project Tests** → **Run workflow** sur `main`. Le job `deploy` doit finir en vert.
+**Étape 7 : tester.** Onglet **Actions** → **CI - GeoChrono Project Tests** → **Run workflow** sur `main`. Le job `deploy` doit finir en vert.
 
 ### Déployer à la main
 
@@ -335,7 +335,7 @@ C'est exactement ce que fait GitHub, avec le retour arrière automatique en cas 
 
 ### Couper le déploiement automatique
 
-- **Temporairement** : onglet **Actions** → **CI - Atlas Project Tests** → **⋯** → **Disable workflow** (les tests ne tournent plus non plus). Ou ajoutez une règle **Required reviewers** à l'environnement `production` : chaque déploiement attend alors une approbation.
+- **Temporairement** : onglet **Actions** → **CI - GeoChrono Project Tests** → **⋯** → **Disable workflow** (les tests ne tournent plus non plus). Ou ajoutez une règle **Required reviewers** à l'environnement `production` : chaque déploiement attend alors une approbation.
 - **Définitivement, ou si la clé a fuité** : sur la VM, supprimez la ligne qui finit par `github-deploy` dans `~/.ssh/authorized_keys`. La clé ne sert plus à rien.
 
 > [!CAUTION]
@@ -450,7 +450,7 @@ Le commit est la dernière partie du nom du fichier (`a1adf68` dans l'exemple) :
 - **Oracle peut récupérer une VM gratuite inactive.** Si l'utilisation du CPU, du réseau et de la mémoire reste sous 20 % pendant 7 jours, Oracle peut arrêter l'instance. Pour l'éviter, passez le compte en **Pay As You Go** (menu **Billing** → **Upgrade and Manage Payment**) : les ressources Always Free restent gratuites.
 - **Mises à jour d'Ubuntu** : de temps en temps, `sudo apt update && sudo apt upgrade -y`. Ubuntu installe déjà les correctifs de sécurité automatiquement (`unattended-upgrades`).
 - **Espace disque** : `df -h /`. S'il dépasse 80 %, voir « Disque plein » dans la [partie 9](#problèmes-fréquents).
-- **Arrêter Atlas sans rien perdre** : `docker compose down` (sans `-v`). Pour le relancer : `./deploy.sh`.
+- **Arrêter GeoChrono sans rien perdre** : `docker compose down` (sans `-v`). Pour le relancer : `./deploy.sh`.
 
 ## 12. Quitter le serveur ou changer de VM
 
@@ -461,7 +461,7 @@ Le commit est la dernière partie du nom du fichier (`a1adf68` dans l'exemple) :
 
 ### Ce qu'il faut récupérer
 
-- **La base Atlas** (service `db`) : toutes les données de l'application.
+- **La base GeoChrono** (service `db`) : toutes les données de l'application.
 - **La base Keycloak** (service `keycloak-db`) : les comptes et mots de passe des utilisateurs.
 - **Les images téléversées** : le volume `media-data`, monté dans `/app/media` du backend.
 - **Le fichier `.env`** : les mots de passe. Sans lui, les sauvegardes sont difficiles à remettre en place.
@@ -548,7 +548,7 @@ Pour revenir sur la branche après coup : `git checkout <branche>`, puis `git pu
 | Autoriser ma nouvelle IP sur l'admin | modifier `ADMIN_ALLOWED_IPS` dans `.env`, puis `docker compose up -d caddy` |
 | Lister les sauvegardes | `ls -1t backups/` |
 | Copier une sauvegarde chez moi | `scp -i ~/.ssh/atlas.key ubuntu@<ip>:~/atlas/backups/<fichier> .` |
-| Arrêter Atlas | `docker compose down` (jamais `-v`) |
+| Arrêter GeoChrono | `docker compose down` (jamais `-v`) |
 
 ## Fichiers importants
 

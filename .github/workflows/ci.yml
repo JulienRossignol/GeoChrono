@@ -1,4 +1,4 @@
-name: CI - Atlas Project Tests
+name: CI - GeoChrono Project Tests
 
 on:
   push:
